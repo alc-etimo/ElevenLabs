@@ -1,0 +1,1280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ariane Lesnyak — Translator, localization linguist and linguistic quality specialist.">
+  <title>Ariane Lesnyak · Translator & Linguist</title>
+  <style>
+    /* ---------- Original visual identity ---------- */
+    :root {
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --dark: #171717;
+      --dark-soft: #242424;
+      --text: #171717;
+      --text-muted: #5A5A5A;
+      --violet: #B7A4FF;
+      --violet-deep: #8F78E8;
+      --lime: #D9FF74;
+      --border-light: #E6E6E2;
+      --border-dark: #3A3A3A;
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --space-xs: 4px;
+      --space-s: 8px;
+      --space-m: 16px;
+      --space-l: 24px;
+      --space-xl: 40px;
+      --space-2xl: 64px;
+      --space-3xl: 96px;
+      --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --shadow-soft: 0 8px 24px rgba(0,0,0,.04);
+      --transition: .2s ease;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family:var(--font);
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+    a { color:inherit; text-decoration:none; }
+    button,input,textarea,select {
+      font:inherit;
+      border:none;
+      background:none;
+      color:inherit;
+    }
+    button { cursor:pointer; }
+    textarea { resize:vertical; }
+    img,svg { display:block; max-width:100%; }
+    .container {
+      max-width:1280px;
+      margin:0 auto;
+      padding:0 var(--space-l) 0 calc(var(--space-l) + 32px);
+    }
+    @media(max-width:768px) {
+      .container { padding:0 var(--space-m) 0 calc(var(--space-m) + 16px); }
+    }
+
+    /* ---------- Utility ---------- */
+    .sr-only {
+      position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+      overflow:hidden;clip:rect(0,0,0,0);border:0;
+    }
+    .section { padding:var(--space-3xl) 0; }
+    .section--dark { background:var(--dark);color:#fff; }
+    .section--dark .text-muted { color:#A0A0A0; }
+    .text-muted { color:var(--text-muted); }
+    .heading-xl {
+      font-size:clamp(2.5rem,6vw,4.5rem);
+      font-weight:700;letter-spacing:-.03em;line-height:1.05;
+    }
+    .heading-lg {
+      font-size:clamp(2rem,4vw,3rem);
+      font-weight:700;letter-spacing:-.02em;line-height:1.1;
+    }
+    .heading-md { font-size:1.5rem;font-weight:600;letter-spacing:-.01em; }
+    .label {
+      font-size:.75rem;font-weight:600;text-transform:uppercase;
+      letter-spacing:.08em;color:var(--text-muted);
+    }
+    .badge {
+      display:inline-flex;align-items:center;gap:6px;padding:4px 12px;
+      border-radius:100px;font-size:.75rem;font-weight:600;
+      background:var(--border-light);
+    }
+    .badge--violet { background:rgba(183,164,255,.2);color:var(--violet-deep); }
+    .badge--lime { background:rgba(217,255,116,.3);color:#3d3d00; }
+    :focus-visible { outline:2px solid var(--violet-deep);outline-offset:2px; }
+
+    /* ---------- Header ---------- */
+    .header {
+      position:sticky;top:0;z-index:100;
+      background:rgba(247,247,245,.85);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border-light);
+    }
+    .header__inner {
+      display:flex;align-items:center;justify-content:space-between;height:64px;
+    }
+    .header__logo { font-weight:700;font-size:1.1rem;letter-spacing:-.02em; }
+    .header__nav { display:flex;gap:var(--space-l); }
+    .header__nav a {
+      font-size:.9rem;font-weight:500;color:var(--text-muted);
+      transition:color var(--transition);
+    }
+    .header__nav a:hover { color:var(--text); }
+    @media(max-width:768px) { .header__nav { display:none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding:var(--space-3xl) 0 var(--space-2xl); }
+    .hero__grid {
+      display:grid;grid-template-columns:1fr 1fr;
+      gap:var(--space-2xl);align-items:center;
+    }
+    .hero__headline { margin-bottom:var(--space-l); }
+    .hero__sub {
+      font-size:1.15rem;color:var(--text-muted);max-width:480px;
+      margin-bottom:var(--space-xl);line-height:1.6;
+    }
+    .hero__actions { display:flex;gap:var(--space-m);flex-wrap:wrap; }
+    .btn {
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:12px 24px;border-radius:var(--radius-sm);
+      font-weight:600;font-size:.95rem;
+      transition:all var(--transition);border:1px solid transparent;
+    }
+    .btn--primary { background:var(--dark);color:#fff; }
+    .btn--primary:hover { background:var(--dark-soft); }
+    .btn--outline { border-color:var(--border-light);background:var(--surface); }
+    .btn--outline:hover { border-color:var(--text-muted); }
+    .hero__visual { display:grid;grid-template-columns:1fr 1fr;gap:var(--space-m); }
+    .hero-card {
+      background:var(--dark);border-radius:var(--radius-md);
+      padding:var(--space-l);color:#fff;box-shadow:var(--shadow-soft);
+      min-height:220px;display:flex;flex-direction:column;justify-content:space-between;
+    }
+    .hero-card__label {
+      font-size:.65rem;text-transform:uppercase;letter-spacing:.1em;
+      color:#A0A0A0;font-weight:600;
+    }
+    .hero-card__foot { font-size:.7rem;opacity:.5;margin-top:auto; }
+    .anim-lines { display:flex;flex-direction:column;gap:9px;margin-top:var(--space-m); }
+    .anim-lines span {
+      height:8px;border-radius:4px;background:var(--violet);
+      animation:pulseLine 2.2s ease-in-out infinite;
+    }
+    .anim-lines span:nth-child(2) { animation-delay:.3s;background:var(--lime);width:80%; }
+    .anim-lines span:nth-child(3) { animation-delay:.6s;width:60%; }
+    .anim-lines span:nth-child(4) { animation-delay:.9s;background:var(--violet-deep);width:70%; }
+    @keyframes pulseLine {
+      0%,100% { opacity:.4;transform:scaleX(.95); }
+      50% { opacity:1;transform:scaleX(1); }
+    }
+    .hero-language {
+      margin-top:var(--space-m);padding:14px;border-radius:8px;
+      background:#242424;font-size:.85rem;line-height:1.7;
+    }
+    .hero-language span { color:var(--lime); }
+    .hero-language strong { color:var(--violet);font-weight:600; }
+    @media(max-width:900px) {
+      .hero__grid { grid-template-columns:1fr; }
+      .hero__visual { max-width:480px; }
+    }
+
+    /* ---------- Metrics ---------- */
+    .metrics {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:var(--space-l);
+    }
+    .metric {
+      text-align:center;padding:var(--space-l) var(--space-m);
+      background:var(--surface);border-radius:var(--radius-md);
+      border:1px solid var(--border-light);
+    }
+    .metric__value {
+      font-size:2rem;font-weight:700;letter-spacing:-.02em;
+      margin-bottom:var(--space-xs);
+    }
+    .metric__label { font-size:.85rem;color:var(--text-muted); }
+
+    /* ---------- Demos ---------- */
+    .demos { display:grid;gap:var(--space-xl); }
+    .demo-card {
+      background:var(--surface);border-radius:var(--radius-lg);
+      border:1px solid var(--border-light);overflow:hidden;box-shadow:var(--shadow-soft);
+    }
+    .demo-card__header {
+      padding:var(--space-l) var(--space-xl);
+      border-bottom:1px solid var(--border-light);
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:var(--space-m);
+    }
+    .demo-card__body { padding:var(--space-xl); }
+    @media(max-width:768px) {
+      .demo-card__header,.demo-card__body { padding:var(--space-m); }
+    }
+    .demo-context {
+      font-size:.9rem;color:var(--text-muted);line-height:1.6;
+      margin-bottom:var(--space-l);max-width:760px;
+    }
+    .demo-context strong { color:var(--text); }
+    .demo-grid { display:grid;grid-template-columns:1fr 1fr;gap:var(--space-l); }
+    @media(max-width:900px) { .demo-grid { grid-template-columns:1fr; } }
+    .panel {
+      padding:var(--space-l);border-radius:var(--radius-md);
+      background:var(--bg);border:1px solid var(--border-light);
+      min-width:0;
+    }
+    .panel--dark { background:var(--dark);color:#fff;border-color:var(--dark); }
+    .panel__label {
+      font-size:.7rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.07em;color:var(--text-muted);margin-bottom:var(--space-s);
+    }
+    .panel--dark .panel__label { color:#A0A0A0; }
+    .sample-text { font-size:1rem;line-height:1.7; }
+    .sample-text mark {
+      background:rgba(183,164,255,.45);border-radius:3px;padding:0 2px;
+    }
+    .sample-text .good { background:rgba(217,255,116,.65); }
+    .demo-controls { display:flex;gap:var(--space-s);flex-wrap:wrap;margin-top:var(--space-m); }
+    .choice-btn {
+      padding:9px 13px;border:1px solid var(--border-light);
+      background:#fff;border-radius:8px;font-size:.82rem;font-weight:600;
+      transition:all var(--transition);
+    }
+    .choice-btn:hover,.choice-btn[aria-pressed="true"] {
+      border-color:var(--violet-deep);background:rgba(183,164,255,.16);
+    }
+    .result-box {
+      margin-top:var(--space-m);padding:var(--space-m);
+      border-radius:var(--radius-sm);background:#fff;border:1px solid var(--border-light);
+    }
+    .result-box__title {
+      font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;
+      font-weight:700;color:var(--violet-deep);margin-bottom:6px;
+    }
+    .result-box p { font-size:.9rem;line-height:1.6; }
+    .form-group { display:flex;flex-direction:column;gap:5px; }
+    .form-group label {
+      font-size:.75rem;font-weight:600;text-transform:uppercase;
+      letter-spacing:.05em;color:var(--text-muted);
+    }
+    .form-input,.form-textarea {
+      width:100%;padding:10px 12px;border:1px solid var(--border-light);
+      border-radius:6px;font-size:.9rem;background:#fff;
+      transition:border-color var(--transition);
+    }
+    .form-input:focus,.form-textarea:focus { outline:none;border-color:var(--violet-deep); }
+    .form-textarea { min-height:90px;line-height:1.5; }
+    .small-note { font-size:.75rem;color:var(--text-muted);margin-top:var(--space-s);line-height:1.5; }
+    .tag-row { display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--space-m); }
+    .tag {
+      font-size:.7rem;padding:4px 9px;border-radius:100px;
+      background:rgba(183,164,255,.2);color:#6652B5;font-weight:600;
+    }
+
+    /* ---------- Translation review ---------- */
+    .review-stack { display:flex;flex-direction:column;gap:var(--space-m); }
+    .review-row {
+      padding:var(--space-m);border-radius:var(--radius-sm);
+      background:var(--bg);border-left:3px solid var(--violet-deep);
+    }
+    .review-row--ai { border-left-color:#C66A6A;background:#FFF5F5; }
+    .review-row--final { border-left-color:#8CA83D;background:#F8FBEF; }
+    .review-row__label {
+      font-size:.68rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;color:var(--text-muted);margin-bottom:6px;
+    }
+    .review-row p { font-size:.94rem;line-height:1.6; }
+    .review-annotation {
+      margin-top:var(--space-m);padding:var(--space-m);
+      background:#fff;border:1px solid var(--border-light);
+      border-radius:var(--radius-sm);font-size:.85rem;line-height:1.6;
+    }
+    .review-annotation strong { color:var(--violet-deep); }
+
+    /* ---------- Dubbing / VO ---------- */
+    .script-editor { display:flex;flex-direction:column;gap:var(--space-m); }
+    .script-line {
+      display:grid;grid-template-columns:110px 1fr;gap:var(--space-m);
+      padding:var(--space-m);background:var(--bg);
+      border-radius:var(--radius-sm);border-left:3px solid var(--violet-deep);
+    }
+    .script-character { font-size:.75rem;font-weight:700;color:var(--violet-deep); }
+    .script-text { font-size:.92rem;line-height:1.6; }
+    .script-textarea {
+      width:100%;min-height:72px;padding:10px;border:1px solid var(--border-light);
+      border-radius:6px;background:#fff;font-size:.92rem;line-height:1.5;
+    }
+    .script-stats { display:flex;gap:var(--space-l);flex-wrap:wrap;margin-top:var(--space-m); }
+    .stat-pill {
+      background:var(--bg);padding:10px 13px;border-radius:8px;font-size:.8rem;
+    }
+    .stat-pill strong { display:block;font-size:1.1rem; }
+
+    /* ---------- Terminology ---------- */
+    .term-search { display:flex;gap:var(--space-s);margin-bottom:var(--space-m); }
+    .term-search input { flex:1;min-width:0; }
+    .term-table { width:100%;border-collapse:collapse;font-size:.85rem; }
+    .term-table th {
+      text-align:left;padding:10px 8px;background:var(--dark);color:#fff;
+      font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;
+    }
+    .term-table td { padding:11px 8px;border-bottom:1px solid var(--border-light);vertical-align:top; }
+    .term-table tr:last-child td { border-bottom:none; }
+    .term-table tr { transition:background var(--transition); }
+    .term-table tbody tr:hover { background:rgba(183,164,255,.12); }
+    .term-preferred { color:#526B18;font-weight:700; }
+    .term-rejected { color:#A34C4C;text-decoration:line-through; }
+    .term-status {
+      display:inline-block;padding:3px 7px;border-radius:100px;
+      background:rgba(217,255,116,.4);font-size:.68rem;font-weight:700;
+    }
+    .term-detail {
+      margin-top:var(--space-m);padding:var(--space-m);
+      border-radius:var(--radius-sm);background:#fff;border:1px solid var(--border-light);
+      min-height:86px;font-size:.85rem;line-height:1.6;
+    }
+    .term-table-wrap { overflow-x:auto; }
+
+    /* ---------- Cultural QA ---------- */
+    .qa-comparison { display:flex;flex-direction:column;gap:var(--space-m); }
+    .qa-block {
+      padding:var(--space-m);border-radius:var(--radius-sm);
+      background:var(--bg);border:1px solid var(--border-light);
+    }
+    .qa-block--source { border-left:3px solid var(--violet-deep); }
+    .qa-block--draft { border-left:3px solid #C66A6A;background:#FFF5F5; }
+    .qa-block--final { border-left:3px solid #8CA83D;background:#F8FBEF; }
+    .qa-block__label {
+      font-size:.68rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.05em;color:var(--text-muted);margin-bottom:6px;
+    }
+    .qa-block p { font-size:.92rem;line-height:1.6; }
+    .case-tabs { display:flex;gap:var(--space-s);flex-wrap:wrap;margin-bottom:var(--space-m); }
+    .case-tab {
+      padding:9px 12px;border:1px solid var(--border-light);
+      background:#fff;border-radius:8px;font-size:.8rem;font-weight:600;
+    }
+    .case-tab[aria-selected="true"] {
+      background:var(--dark);color:#fff;border-color:var(--dark);
+    }
+
+    /* ---------- Workflow ---------- */
+    .workflow {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:var(--space-l);counter-reset:step;
+    }
+    .workflow-step {
+      background:var(--surface);border-radius:var(--radius-md);
+      padding:var(--space-l);border:1px solid var(--border-light);position:relative;
+    }
+    .workflow-step__number {
+      font-size:.75rem;font-weight:700;color:var(--violet-deep);
+      text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-s);
+    }
+    .workflow-step__title { font-weight:600;margin-bottom:var(--space-s); }
+    .workflow-step__desc { font-size:.9rem;color:var(--text-muted); }
+
+    /* ---------- Skills ---------- */
+    .skills-grid {
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:var(--space-l);
+    }
+    .skill-card {
+      background:var(--surface);border-radius:var(--radius-md);
+      padding:var(--space-l);border:1px solid var(--border-light);
+    }
+    .skill-card__title { font-weight:700;margin-bottom:var(--space-m);font-size:1.05rem; }
+    .skill-card ul { list-style:none;display:flex;flex-direction:column;gap:var(--space-s); }
+    .skill-card li {
+      font-size:.9rem;color:var(--text-muted);display:flex;align-items:flex-start;gap:8px;
+    }
+    .skill-card li::before {
+      content:'';display:inline-block;width:6px;height:6px;border-radius:50%;
+      background:var(--violet);flex-shrink:0;margin-top:7px;
+    }
+
+    /* ---------- Experience ---------- */
+    .experience-list { display:flex;flex-direction:column;gap:var(--space-l); }
+    .exp-card {
+      background:var(--surface);border-radius:var(--radius-md);
+      padding:var(--space-l) var(--space-xl);border:1px solid var(--border-light);
+    }
+    @media(max-width:768px) { .exp-card { padding:var(--space-l); } }
+    .exp-card__header {
+      display:flex;justify-content:space-between;align-items:baseline;
+      flex-wrap:wrap;gap:var(--space-s);margin-bottom:var(--space-s);
+    }
+    .exp-card__company { font-weight:700;font-size:1.1rem; }
+    .exp-card__period { font-size:.85rem;color:var(--text-muted); }
+    .exp-card__desc { font-size:.95rem;color:var(--text-muted);line-height:1.7; }
+    .exp-card__desc ul { list-style:disc;padding-left:var(--space-l);margin-top:var(--space-s); }
+    .exp-card__desc li { margin-bottom:4px; }
+
+    /* ---------- Education ---------- */
+    .edu-grid { display:grid;grid-template-columns:1fr 1fr;gap:var(--space-l); }
+    @media(max-width:768px) { .edu-grid { grid-template-columns:1fr; } }
+    .edu-card {
+      background:var(--surface);border-radius:var(--radius-md);
+      padding:var(--space-l);border:1px solid var(--border-light);
+    }
+    .edu-card__title { font-weight:700;margin-bottom:var(--space-s); }
+    .edu-card__detail { font-size:.9rem;color:var(--text-muted);margin-bottom:var(--space-xs); }
+    .lang-list { display:flex;flex-direction:column;gap:var(--space-s); }
+    .lang-item {
+      display:flex;justify-content:space-between;font-size:.9rem;
+      padding:var(--space-s) 0;border-bottom:1px solid var(--border-light);
+    }
+    .lang-item:last-child { border-bottom:none; }
+    .lang-item__level { color:var(--text-muted); }
+
+    /* ---------- Contact / Footer ---------- */
+    .contact-grid {
+      display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2xl);align-items:center;
+    }
+    @media(max-width:768px) { .contact-grid { grid-template-columns:1fr; } }
+    .contact-links { display:flex;flex-direction:column;gap:var(--space-m);margin-top:var(--space-l); }
+    .contact-link {
+      display:flex;align-items:center;gap:var(--space-m);padding:var(--space-m);
+      border-radius:var(--radius-sm);background:var(--surface);
+      border:1px solid var(--border-light);transition:border-color var(--transition);
+    }
+    .contact-link:hover { border-color:var(--violet-deep); }
+    .contact-link__icon {
+      width:40px;height:40px;border-radius:50%;background:var(--bg);
+      display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+    }
+    .contact-link__text { font-weight:500;font-size:.95rem; }
+    .footer {
+      padding:var(--space-xl) 0;border-top:1px solid var(--border-light);
+      text-align:center;font-size:.85rem;color:var(--text-muted);
+    }
+    .mt-l { margin-top:var(--space-l); }
+    .mt-m { margin-top:var(--space-m); }
+    .mb-m { margin-bottom:var(--space-m); }
+    .mb-l { margin-bottom:var(--space-l); }
+    .flex-between {
+      display:flex;justify-content:space-between;align-items:center;
+      flex-wrap:wrap;gap:var(--space-m);
+    }
+
+    @media(max-width:600px) {
+      .script-line { grid-template-columns:1fr;gap:5px; }
+      .term-table { min-width:620px; }
+      .term-search { flex-direction:column; }
+      .form-row { grid-template-columns:1fr; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        animation-duration:.01ms!important;animation-iteration-count:1!important;
+        scroll-behavior:auto!important;transition-duration:.01ms!important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="container header__inner">
+      <span class="header__logo">Ariane Lesnyak</span>
+      <nav class="header__nav" aria-label="Main navigation">
+        <a href="#hero">Home</a>
+        <a href="#demos">Demos</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="hero container" id="hero">
+      <div class="hero__grid">
+        <div>
+          <h1 class="heading-xl hero__headline">Meaning matters.<br>Context makes the difference.</h1>
+          <p class="hero__sub">
+            Translator, localization linguist and linguistic quality specialist working across
+            Brazilian Portuguese, multilingual content, terminology and AI-assisted language workflows.
+          </p>
+          <div class="hero__actions">
+            <a href="#demos" class="btn btn--primary">Explore my work</a>
+            <a href="#contact" class="btn btn--outline">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero-card">
+            <div>
+              <div class="hero-card__label">Translation review</div>
+              <div class="anim-lines">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="hero-card__foot">AI draft → human judgement</div>
+          </div>
+          <div class="hero-card">
+            <div>
+              <div class="hero-card__label">Linguistic context</div>
+              <div class="hero-language">
+                <span>Meaning</span> is not always<br>
+                <strong>word-for-word.</strong>
+              </div>
+            </div>
+            <div class="hero-card__foot">pt-BR · localization · terminology</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== METRICS ========== -->
+    <section class="container section" style="padding-top:0;">
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric__value">2,700+</div>
+          <div class="metric__label">controlled vocabulary terms</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">2M+</div>
+          <div class="metric__label">monthly customer interactions supported</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">−67%</div>
+          <div class="metric__label">zero-result terminology searches</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">−18%</div>
+          <div class="metric__label">average handling time</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">18</div>
+          <div class="metric__label">categories in adopted subtitle QA taxonomy</div>
+        </div>
+        <div class="metric">
+          <div class="metric__value">97%</div>
+          <div class="metric__label">Acclaro CRR · Sep–Oct 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== DEMOS ========== -->
+    <section class="container section" id="demos">
+      <h2 class="heading-lg mb-l">Interactive demonstrations</h2>
+      <p class="text-muted mb-l" style="max-width:700px;">
+        These self-contained prototypes illustrate linguistic decision-making, translation review,
+        terminology management and localization for audiovisual production. All sample content is
+        illustrative and does not reproduce confidential client material.
+      </p>
+
+      <div class="demos">
+
+        <!-- Demo A: AI Translation Review -->
+        <article class="demo-card">
+          <div class="demo-card__header">
+            <h3 class="heading-md">A · AI translation review &amp; human post-editing</h3>
+            <span class="badge badge--violet">Contextual accuracy</span>
+          </div>
+          <div class="demo-card__body">
+            <p class="demo-context">
+              <strong>Context:</strong> A translation cannot be evaluated through lexical equivalence
+              alone. This prototype demonstrates how context changes interpretation, how an AI draft
+              can miss pragmatic meaning, and how a human reviewer documents the decision.
+            </p>
+
+            <div class="demo-grid">
+              <div class="review-stack">
+                <div class="review-row">
+                  <div class="review-row__label">Source · English</div>
+                  <p class="sample-text">She wouldn't tell me.</p>
+                </div>
+                <div class="review-row review-row--ai">
+                  <div class="review-row__label">Generic machine translation</div>
+                  <p id="interpretationDraft">Ela não me contaria.</p>
+                </div>
+                <div class="review-row review-row--final">
+                  <div class="review-row__label">Human-reviewed translation</div>
+                  <p id="interpretationFinal">Ela não quis me contar.</p>
+                </div>
+                <div class="review-annotation" aria-live="polite">
+                  <strong id="interpretationType">Interpretation · refusal</strong>
+                  <p id="interpretationExplanation">
+                    In this context, the speaker describes a specific refusal to disclose information.
+                    The simple past is more appropriate than a hypothetical future.
+                  </p>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__label">Select the intended context</div>
+                <p class="small-note" style="margin:0 0 12px;">
+                  The same English string can express different meanings depending on the situation.
+                </p>
+                <div class="demo-controls" style="margin-top:0;">
+                  <button class="choice-btn" data-interpretation="refusal" aria-pressed="true">Specific refusal</button>
+                  <button class="choice-btn" data-interpretation="reluctance" aria-pressed="false">Ongoing reluctance</button>
+                  <button class="choice-btn" data-interpretation="hypothetical" aria-pressed="false">Hypothetical</button>
+                </div>
+                <div class="result-box">
+                  <div class="result-box__title">Reviewer checklist</div>
+                  <p>Meaning and intent</p>
+                  <p>Temporal and modal interpretation</p>
+                  <p>Naturalness in Brazilian Portuguese</p>
+                  <p>Contextual consistency</p>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">Pragmatics</span>
+                  <span class="tag">Tense &amp; modality</span>
+                  <span class="tag">Post-editing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo B: Dubbing and VO -->
+        <article class="demo-card">
+          <div class="demo-card__header">
+            <h3 class="heading-md">B · Dubbing &amp; voice-over script adaptation</h3>
+            <span class="badge badge--lime">Orality &amp; timing</span>
+          </div>
+          <div class="demo-card__body">
+            <p class="demo-context">
+              <strong>Context:</strong> This illustrative script editor explores how a written
+              translation can be adapted for spoken delivery. The goal is to preserve intent while
+              improving naturalness, rhythm and performability in Brazilian Portuguese.
+            </p>
+
+            <div class="demo-grid">
+              <div class="script-editor">
+                <div class="script-line">
+                  <div class="script-character">CHARACTER A</div>
+                  <div class="script-text">
+                    <div class="panel__label">Original dialogue · EN</div>
+                    "I didn't come all this way just to give up."
+                  </div>
+                </div>
+                <div class="script-line">
+                  <div class="script-character">REFERENCE</div>
+                  <div class="script-text">
+                    <div class="panel__label">Literal reference · PT-BR</div>
+                    "Eu não vim até aqui só para desistir."
+                  </div>
+                </div>
+                <div class="script-line">
+                  <div class="script-character">ADAPTATION</div>
+                  <div class="script-text">
+                    <div class="panel__label">Editable spoken version · PT-BR</div>
+                    <textarea class="script-textarea" id="spokenLine">Eu não cheguei até aqui pra desistir agora.</textarea>
+                  </div>
+                </div>
+                <div class="script-stats">
+                  <div class="stat-pill"><strong id="wordCount">9</strong>Words</div>
+                  <div class="stat-pill"><strong id="charCount">42</strong>Characters</div>
+                  <div class="stat-pill"><strong id="durationEstimate">2.8s</strong>Estimated delivery</div>
+                </div>
+                <p class="small-note">Illustrative estimate based on a configurable speaking rate of 3.2 words per second. Not a recorded performance or measured lip-sync result.</p>
+              </div>
+
+              <div class="panel">
+                <div class="panel__label">Adaptation criteria</div>
+                <div class="form-group">
+                  <label for="deliveryStyle">Delivery style</label>
+                  <select class="form-input" id="deliveryStyle">
+                    <option value="natural">Natural / conversational</option>
+                    <option value="dramatic">Dramatic / emphatic</option>
+                    <option value="neutral">Neutral / restrained</option>
+                  </select>
+                </div>
+                <div class="result-box" aria-live="polite">
+                  <div class="result-box__title">Linguistic notes</div>
+                  <p id="deliveryNote">
+                    "Cheguei até aqui" creates a more idiomatic spoken rhythm, while "agora"
+                    reinforces the character's determination.
+                  </p>
+                </div>
+                <div class="demo-controls">
+                  <button class="choice-btn" id="resetScript">Restore example</button>
+                  <button class="choice-btn" id="shortScript">Shorter option</button>
+                  <button class="choice-btn" id="altScript">Alternative option</button>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">Orality</span>
+                  <span class="tag">Character voice</span>
+                  <span class="tag">Spoken rhythm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo C: Terminology -->
+        <article class="demo-card">
+          <div class="demo-card__header">
+            <h3 class="heading-md">C · Terminology management &amp; consistency</h3>
+            <span class="badge badge--violet">Termbase prototype</span>
+          </div>
+          <div class="demo-card__body">
+            <p class="demo-context">
+              <strong>Context:</strong> Terminology management is more than translating isolated
+              words. This prototype demonstrates preferred terms, variants, context, domain and
+              usage notes — reflecting terminology work involving controlled vocabularies and
+              large-scale customer-support content.
+            </p>
+
+            <div class="demo-grid">
+              <div>
+                <div class="term-search">
+                  <input class="form-input" id="termSearch" type="search" placeholder="Search source or target term…" aria-label="Search terminology">
+                </div>
+                <div class="term-table-wrap">
+                  <table class="term-table">
+                    <thead>
+                      <tr>
+                        <th>Source</th>
+                        <th>Preferred PT-BR</th>
+                        <th>Domain</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="termRows">
+                      <tr data-term="service outage interrupção indisponibilidade telecom">
+                        <td>service outage</td>
+                        <td class="term-preferred">indisponibilidade do serviço</td>
+                        <td>Telecom</td>
+                        <td><span class="term-status">Preferred</span></td>
+                      </tr>
+                      <tr data-term="billing cycle ciclo faturamento telecom">
+                        <td>billing cycle</td>
+                        <td class="term-preferred">ciclo de faturamento</td>
+                        <td>Telecom</td>
+                        <td><span class="term-status">Preferred</span></td>
+                      </tr>
+                      <tr data-term="account holder titular conta banking">
+                        <td>account holder</td>
+                        <td class="term-preferred">titular da conta</td>
+                        <td>General</td>
+                        <td><span class="term-status">Preferred</span></td>
+                      </tr>
+                      <tr data-term="reset password redefinir senha password">
+                        <td>reset password</td>
+                        <td class="term-preferred">redefinir a senha</td>
+                        <td>Technology</td>
+                        <td><span class="term-status">Preferred</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="small-note">Select a row to inspect its terminology record.</p>
+              </div>
+
+              <div class="panel">
+                <div class="panel__label">Term entry</div>
+                <div class="term-detail" id="termDetail" aria-live="polite">
+                  <strong>service outage</strong><br>
+                  Preferred PT-BR: <span class="term-preferred">indisponibilidade do serviço</span><br>
+                  Domain: Telecommunications<br>
+                  Usage: Customer-facing support content.<br>
+                  Avoid: "queda do serviço" when the issue is not specifically a connection drop.
+                </div>
+                <div class="panel__label mt-l">Consistency check</div>
+                <div class="form-group">
+                  <label for="termDraft">Draft sentence</label>
+                  <textarea class="form-textarea" id="termDraft">Estamos trabalhando para resolver a interrupção do serviço na sua região.</textarea>
+                </div>
+                <div class="demo-controls">
+                  <button class="choice-btn" id="applyTerm">Apply preferred term</button>
+                </div>
+                <div class="result-box" id="termResult" aria-live="polite">
+                  <div class="result-box__title">Suggested consistency update</div>
+                  <p>Select "Apply preferred term" to standardize the terminology in the draft.</p>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">ISO 25964 concepts</span>
+                  <span class="tag">Termbase</span>
+                  <span class="tag">Consistency</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Demo D: Cultural localization -->
+        <article class="demo-card">
+          <div class="demo-card__header">
+            <h3 class="heading-md">D · Cultural localization &amp; linguistic QA</h3>
+            <span class="badge badge--lime">Audiovisual context</span>
+          </div>
+          <div class="demo-card__body">
+            <p class="demo-context">
+              <strong>Context:</strong> Localization requires research, continuity and an understanding
+              of cultural references. This case combines an illustrative review interface with
+              experience in audiovisual translation, terminology research and coordination across
+              episodes and translators.
+            </p>
+
+            <div class="demo-grid">
+              <div>
+                <div class="case-tabs" role="tablist" aria-label="Localization examples">
+                  <button class="case-tab" data-case="pun" aria-selected="true" role="tab">Wordplay</button>
+                  <button class="case-tab" data-case="reference" aria-selected="false" role="tab">Cultural reference</button>
+                  <button class="case-tab" data-case="continuity" aria-selected="false" role="tab">Continuity</button>
+                </div>
+                <div class="qa-comparison">
+                  <div class="qa-block qa-block--source">
+                    <div class="qa-block__label">Source / context</div>
+                    <p id="caseSource">A character uses a pun combining "macho" and "catastrophe".</p>
+                  </div>
+                  <div class="qa-block qa-block--draft">
+                    <div class="qa-block__label">Initial approach</div>
+                    <p id="caseDraft">Translate the two words separately and preserve the literal structure.</p>
+                  </div>
+                  <div class="qa-block qa-block--final">
+                    <div class="qa-block__label">Localization decision</div>
+                    <p id="caseFinal">"Machástrofe" — a compact portmanteau that recreates the playful effect in Brazilian Portuguese.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel__label">Reviewer rationale</div>
+                <p class="sample-text" id="caseRationale">
+                  The goal is to reproduce the function of the wordplay, not its exact morphology.
+                  The proposed solution combines recognizable elements and preserves the humorous
+                  effect within the target language.
+                </p>
+                <div class="result-box">
+                  <div class="result-box__title">Review dimensions</div>
+                  <p id="caseDimension">Creative equivalence · tone · character voice · readability</p>
+                </div>
+                <div class="tag-row">
+                  <span class="tag">Cultural adaptation</span>
+                  <span class="tag">Research</span>
+                  <span class="tag">Continuity</span>
+                </div>
+                <p class="small-note">
+                  The wordplay example is illustrative. The professional experience section separately
+                  identifies the audiovisual work and translation direction.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ========== WORKFLOW ========== -->
+    <section class="section section--dark" id="workflow">
+      <div class="container">
+        <h2 class="heading-lg mb-l">Workflow</h2>
+        <div class="workflow">
+          <div class="workflow-step">
+            <div class="workflow-step__number">Step 01</div>
+            <div class="workflow-step__title">Understand context &amp; brief</div>
+            <div class="workflow-step__desc">
+              Identify purpose, audience, domain, tone of voice, constraints and reference materials
+              before making linguistic decisions.
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step__number">Step 02</div>
+            <div class="workflow-step__title">Translate &amp; adapt</div>
+            <div class="workflow-step__desc">
+              Preserve meaning and intent while adapting register, terminology, cultural references
+              and naturalness for Brazilian Portuguese.
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step__number">Step 03</div>
+            <div class="workflow-step__title">Review &amp; validate</div>
+            <div class="workflow-step__desc">
+              Evaluate accuracy, fluency, terminology, consistency and suitability for the intended
+              medium, including AI-assisted outputs.
+            </div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step__number">Step 04</div>
+            <div class="workflow-step__title">Document &amp; deliver</div>
+            <div class="workflow-step__desc">
+              Record decisions, resolve queries, apply agreed terminology and deliver validated
+              content with clear feedback.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section class="container section" id="skills">
+      <h2 class="heading-lg mb-l">Skills &amp; tools</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card__title">Translation &amp; localization</div>
+          <ul>
+            <li>English to Brazilian Portuguese translation</li>
+            <li>Contextual adaptation and transcreation</li>
+            <li>Audiovisual translation and localization</li>
+            <li>Dialogue, tone and register adaptation</li>
+            <li>Cultural and terminology research</li>
+            <li>Human post-editing of AI-assisted content</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card__title">Linguistic quality &amp; terminology</div>
+          <ul>
+            <li>Bilingual review and linguistic QA</li>
+            <li>Terminology management and controlled vocabularies</li>
+            <li>Taxonomy design and error classification</li>
+            <li>Consistency and style-guide compliance</li>
+            <li>Translation feedback and team calibration</li>
+            <li>AI-generated language evaluation</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card__title">Tools &amp; workflows</div>
+          <ul>
+            <li>Subtitle Edit, EZTitles and Ooona</li>
+            <li>Salesforce Knowledge and content workflows</li>
+            <li>HTML and CSS prototyping</li>
+            <li>Spreadsheets and structured terminology data</li>
+            <li>Documentation and QA guidelines</li>
+            <li>AI-assisted language workflows</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EXPERIENCE ========== -->
+    <section class="container section" id="experience">
+      <h2 class="heading-lg mb-l">Professional experience</h2>
+      <div class="experience-list">
+
+        <div class="exp-card">
+          <div class="exp-card__header">
+            <span class="exp-card__company">TeamWorker · Telecommunications &amp; AI language workflows</span>
+            <span class="exp-card__period">2020–Present</span>
+          </div>
+          <div class="exp-card__desc">
+            Linguistic quality, terminology management and multilingual content workflows supporting
+            large-scale customer-service operations.
+            <ul>
+              <li>Expanded a controlled vocabulary from approximately 700 to more than 2,700 terms, using terminology relations informed by ISO 25964.</li>
+              <li>Supported content and language workflows across more than 2 million monthly customer interactions and a network of approximately 30,000 agents.</li>
+              <li>Contributed to a 67% reduction in zero-result searches and an 18% reduction in average handling time.</li>
+              <li>Reviewed and supported more than 10,000 AI-assisted CRM, chatbot and marketing outputs.</li>
+              <li>Trained and supported more than 20 linguists through documentation, feedback and quality alignment.</li>
+              <li>Supported a Salesforce Knowledge migration involving more than 15,000 content assets.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-card__header">
+            <span class="exp-card__company">Acclaro · Linguistic QA &amp; audiovisual localization</span>
+            <span class="exp-card__period">Project-based</span>
+          </div>
+          <div class="exp-card__desc">
+            Linguistic quality evaluation and subtitle-review workflows.
+            <ul>
+              <li>Developed an 18-category taxonomy for classifying linguistic and technical subtitle issues, adopted by Acclaro.</li>
+              <li>Contributed to AI-assisted subtitle evaluation and structured reviewer feedback.</li>
+              <li>Achieved a 97% CRR in September–October 2026.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-card__header">
+            <span class="exp-card__company">VSI, Vox Mundi, Moshi Media &amp; other language-service providers</span>
+            <span class="exp-card__period">2015–Present</span>
+          </div>
+          <div class="exp-card__desc">
+            Translation, localization, audiovisual language work and linguistic review.
+            <ul>
+              <li>Experience across translation, subtitling, SDH, transcription and audiovisual quality workflows.</li>
+              <li>Subtitle translation and localization for international audiovisual productions.</li>
+              <li>Selected credit: <em>Record of Ragnarok</em> — Japanese → English → Brazilian Portuguese, through an English pivot, with alternating episodes between translators.</li>
+              <li>Research involving terminology, mythology, cultural references, character voice and continuity across episodes.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-card__header">
+            <span class="exp-card__company">Tikinet · Fundação Joaquim Nabuco</span>
+            <span class="exp-card__period">2016–2018</span>
+          </div>
+          <div class="exp-card__desc">
+            Academic and institutional language services.
+            <ul>
+              <li>More than 100 hours of academic and institutional transcription.</li>
+              <li>Contributions to material later included in a published book series.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== EDUCATION & LANGUAGES ========== -->
+    <section class="container section" id="education">
+      <h2 class="heading-lg mb-l">Education &amp; languages</h2>
+      <div class="edu-grid">
+        <div>
+          <div class="edu-card mb-m">
+            <div class="edu-card__title">B.A. and teaching degree in Portuguese and English</div>
+            <div class="edu-card__detail">
+              University of São Paulo (USP) · FFLCH · 2015–2019
+            </div>
+            <div class="edu-card__detail">
+              Studies in phonology, morphology, syntax, discourse analysis and cultural studies.
+            </div>
+          </div>
+          <div class="edu-card">
+            <div class="edu-card__title">Associate degree in Information Technology</div>
+            <div class="edu-card__detail">
+              Computer fundamentals, databases, programming and digital tools.
+            </div>
+          </div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card__title">Languages</div>
+          <div class="lang-list">
+            <div class="lang-item"><span>Brazilian Portuguese</span><span class="lang-item__level">Native</span></div>
+            <div class="lang-item"><span>English</span><span class="lang-item__level">C1</span></div>
+            <div class="lang-item"><span>French</span><span class="lang-item__level">B2</span></div>
+            <div class="lang-item"><span>Spanish</span><span class="lang-item__level">B1</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="container section" id="contact">
+      <div class="contact-grid">
+        <div>
+          <h2 class="heading-lg mb-m">Let’s work together.</h2>
+          <p class="text-muted" style="max-width:400px;">
+            I’m available for translation, localization, linguistic review and AI language
+            evaluation projects. Reach out via email or connect on LinkedIn.
+          </p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:ariane.etimo@gmail.com" class="contact-link">
+            <span class="contact-link__icon">✉️</span>
+            <span class="contact-link__text">Email</span>
+          </a>
+          <a href="https://linkedin.com/in/arianelesnyak" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <span class="contact-link__icon">in</span>
+            <span class="contact-link__text">LinkedIn</span>
+          </a>
+          <a href="mailto:ariane.etimo@gmail.com?subject=CV%20request" class="contact-link">
+            <span class="contact-link__icon">⌨️</span>
+            <span class="contact-link__text">Request CV</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      Ariane Lesnyak · Translator &amp; Linguist · Portfolio
+    </div>
+  </footer>
+
+  <script>
+    /* ============================================================
+       DEMO A — AI TRANSLATION REVIEW
+       ============================================================ */
+    const interpretationData = {
+      refusal: {
+        draft: "Ela não me contaria.",
+        final: "Ela não quis me contar.",
+        type: "Interpretation · specific refusal",
+        explanation: "The speaker describes a specific refusal to disclose information. In this context, the simple past is more appropriate than a hypothetical future."
+      },
+      reluctance: {
+        draft: "Ela não me contou.",
+        final: "Ela não queria me contar.",
+        type: "Interpretation · ongoing reluctance",
+        explanation: "The context describes an ongoing attitude or reluctance, rather than a single refusal. The imperfect captures the continuing state."
+      },
+      hypothetical: {
+        draft: "Ela não queria me contar.",
+        final: "Ela não me contaria.",
+        type: "Interpretation · hypothetical situation",
+        explanation: "In a hypothetical or conditional context, the conditional form better preserves the intended relationship between events."
+      }
+    };
+
+    document.querySelectorAll("[data-interpretation]").forEach(button => {
+      button.addEventListener("click", () => {
+        const key = button.dataset.interpretation;
+        const item = interpretationData[key];
+        document.getElementById("interpretationDraft").textContent = item.draft;
+        document.getElementById("interpretationFinal").textContent = item.final;
+        document.getElementById("interpretationType").textContent = item.type;
+        document.getElementById("interpretationExplanation").textContent = item.explanation;
+
+        document.querySelectorAll("[data-interpretation]").forEach(btn => {
+          btn.setAttribute("aria-pressed", String(btn === button));
+        });
+      });
+    });
+
+    /* ============================================================
+       DEMO B — SPOKEN SCRIPT ADAPTATION
+       ============================================================ */
+    const spokenLine = document.getElementById("spokenLine");
+    const deliveryStyle = document.getElementById("deliveryStyle");
+
+    const deliveryNotes = {
+      natural: "The phrase sounds conversational and idiomatic. 'Cheguei até aqui' preserves the character's determination without sounding overly formal.",
+      dramatic: "The wording can be delivered with stronger emphasis. The final 'agora' creates a clear rhetorical beat.",
+      neutral: "A more restrained delivery can reduce the emphasis while preserving the character's intention."
+    };
+
+    function updateScriptStats() {
+      const value = spokenLine.value.trim();
+      const words = value ? value.split(/\s+/).length : 0;
+      const chars = value.length;
+      const seconds = words / 3.2;
+
+      document.getElementById("wordCount").textContent = words;
+      document.getElementById("charCount").textContent = chars;
+      document.getElementById("durationEstimate").textContent = seconds.toFixed(1) + "s";
+      document.getElementById("deliveryNote").textContent = deliveryNotes[deliveryStyle.value];
+    }
+
+    spokenLine.addEventListener("input", updateScriptStats);
+    deliveryStyle.addEventListener("change", updateScriptStats);
+
+    document.getElementById("resetScript").addEventListener("click", () => {
+      spokenLine.value = "Eu não cheguei até aqui pra desistir agora.";
+      updateScriptStats();
+    });
+    document.getElementById("shortScript").addEventListener("click", () => {
+      spokenLine.value = "Não cheguei até aqui pra desistir.";
+      updateScriptStats();
+    });
+    document.getElementById("altScript").addEventListener("click", () => {
+      spokenLine.value = "Eu não atravessei tudo isso pra desistir.";
+      updateScriptStats();
+    });
+
+    updateScriptStats();
+
+    /* ============================================================
+       DEMO C — TERMINOLOGY MANAGEMENT
+       ============================================================ */
+    const termRecords = {
+      "service outage": {
+        source: "service outage",
+        preferred: "indisponibilidade do serviço",
+        domain: "Telecommunications",
+        usage: "Customer-facing support content.",
+        avoid: "Avoid 'queda do serviço' when the issue is not specifically a connection drop."
+      },
+      "billing cycle": {
+        source: "billing cycle",
+        preferred: "ciclo de faturamento",
+        domain: "Telecommunications",
+        usage: "Billing and account documentation.",
+        avoid: "Avoid inconsistent alternation with 'ciclo de cobrança' within the same product."
+      },
+      "account holder": {
+        source: "account holder",
+        preferred: "titular da conta",
+        domain: "General",
+        usage: "Account ownership and customer identification.",
+        avoid: "Avoid 'dono da conta' in formal customer-facing content."
+      },
+      "reset password": {
+        source: "reset password",
+        preferred: "redefinir a senha",
+        domain: "Technology",
+        usage: "Interface instructions and help-center content.",
+        avoid: "Avoid mixing 'redefinir' and 'recuperar' when the action is specifically setting a new password."
+      }
+    };
+
+    document.querySelectorAll("#termRows tr").forEach(row => {
+      row.addEventListener("click", () => {
+        const key = row.cells[0].textContent.trim();
+        const term = termRecords[key];
+        document.getElementById("termDetail").innerHTML =
+          "<strong>" + term.source + "</strong><br>" +
+          "Preferred PT-BR: <span class='term-preferred'>" + term.preferred + "</span><br>" +
+          "Domain: " + term.domain + "<br>" +
+          "Usage: " + term.usage + "<br>" + term.avoid;
+        document.getElementById("termResult").dataset.term = key;
+      });
+    });
+
+    document.getElementById("termSearch").addEventListener("input", event => {
+      const query = event.target.value.toLowerCase().trim();
+      document.querySelectorAll("#termRows tr").forEach(row => {
+        row.hidden = !row.dataset.term.includes(query);
+      });
+    });
+
+    document.getElementById("applyTerm").addEventListener("click", () => {
+      const result = document.getElementById("termResult");
+      const key = result.dataset.term || "service outage";
+      const term = termRecords[key];
+      const draft = document.getElementById("termDraft");
+      const patterns = {
+        "service outage": /interrupção do serviço|queda do serviço/gi,
+        "billing cycle": /ciclo de cobrança/gi,
+        "account holder": /dono da conta/gi,
+        "reset password": /recuperar a senha/gi
+      };
+      const pattern = patterns[key];
+      const before = draft.value;
+      const after = before.replace(pattern, term.preferred);
+
+      if (after !== before) {
+        draft.value = after;
+        result.innerHTML = "<div class='result-box__title'>Terminology standardized</div><p>Applied preferred term: <strong>" + term.preferred + "</strong></p>";
+      } else {
+        result.innerHTML = "<div class='result-box__title'>No matching variant found</div><p>The current draft does not contain the selected term variant. Try the service outage example or edit the sentence.</p>";
+      }
+    });
+
+    /* ============================================================
+       DEMO D — CULTURAL LOCALIZATION & QA
+       ============================================================ */
+    const culturalCases = {
+      pun: {
+        source: "A character uses a pun combining 'macho' and 'catastrophe'.",
+        draft: "Translate the two words separately and preserve the literal structure.",
+        final: "'Machástrofe' — a compact portmanteau that recreates the playful effect in Brazilian Portuguese.",
+        rationale: "The goal is to reproduce the function of the wordplay, not its exact morphology. The proposed solution combines recognizable elements and preserves the humorous effect within the target language.",
+        dimensions: "Creative equivalence · tone · character voice · readability"
+      },
+      reference: {
+        source: "A line refers to a mythological figure whose name and attributes are important to the scene.",
+        draft: "Choose the first dictionary equivalent without checking the narrative or cultural context.",
+        final: "Research the reference and use the established Brazilian Portuguese form, adding context only when the dialogue requires it.",
+        rationale: "A translation decision should account for the source tradition, the audience's familiarity, the scene's purpose and terminology already established elsewhere in the production.",
+        dimensions: "Cultural research · reference accuracy · terminology · audience"
+      },
+      continuity: {
+        source: "The same fictional technique appears in dialogue across several episodes.",
+        draft: "Allow each translator to choose a different equivalent based on the immediate line.",
+        final: "Record the approved equivalent and apply it consistently, while documenting any context-specific exceptions.",
+        rationale: "Continuity depends on shared decisions and accessible documentation. A termbase or style sheet helps preserve consistency without preventing justified contextual variation.",
+        dimensions: "Continuity · terminology · documentation · collaboration"
+      }
+    };
+
+    document.querySelectorAll("[data-case]").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = culturalCases[button.dataset.case];
+        document.getElementById("caseSource").textContent = item.source;
+        document.getElementById("caseDraft").textContent = item.draft;
+        document.getElementById("caseFinal").textContent = item.final;
+        document.getElementById("caseRationale").textContent = item.rationale;
+        document.getElementById("caseDimension").textContent = item.dimensions;
+
+        document.querySelectorAll("[data-case]").forEach(tab => {
+          tab.setAttribute("aria-selected", String(tab === button));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
